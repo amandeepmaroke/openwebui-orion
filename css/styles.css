@@ -1,0 +1,150 @@
+:root {
+    --primary-color: #4db8ff;
+    --text-color: #ffffff;
+    --bg-color: #000000;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    width: 100vw;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 10vh;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#ui-layer.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+h1 {
+    color: var(--text-color);
+    font-size: 3rem;
+    text-shadow: 0 0 20px var(--primary-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.enter-btn {
+    pointer-events: auto;
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.enter-btn:hover,
+.enter-btn:focus {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 30px var(--primary-color);
+    outline: none;
+}
+
+#orion-silhouette {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vh;
+    height: 80vh;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 3s ease;
+    pointer-events: none;
+}
+
+/* Change Opacity to 0 if you want to make the silhouette invisible. */
+#orion-silhouette.visible {
+    opacity: 0; 
+}
+
+#orion-silhouette path {
+    fill: rgba(77, 184, 255, 0.08);
+    stroke: rgba(77, 184, 255, 0.15);
+    stroke-width: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ui-layer,
+    #orion-silhouette {
+        opacity: 1;
+        transition: none;
+    }
+
+    h1,
+    .enter-btn {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .enter-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    #ui-layer {
+        padding-bottom: 15vh;
+    }
+
+    #orion-silhouette {
+        width: 50vh;
+        height: 70vh;
+    }
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: #000;
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}

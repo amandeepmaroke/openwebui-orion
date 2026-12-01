@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orion AI | Enter</title>
+    <meta name="description" content="Orion AI - Your gateway to intelligent assistance.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <a href="#enter-btn" class="skip-link">Skip to content</a>
+
+    <div id="canvas-container"></div>
+
+    <svg id="orion-silhouette" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Defines the structure of the Orion silhouette -->
+        <path d="M100 40 
+                 C95 50, 90 60, 85 75 
+                 L70 85 L50 70 L45 80 L65 95 
+                 L75 110 L70 140 L60 160 L65 180 
+                 L75 220 L70 260 L80 270 L85 240 
+                 L90 200 L100 180 L110 200 L115 240 
+                 L120 270 L130 260 L125 220 L135 180 
+                 L140 160 L130 140 L125 110 L135 95 
+                 L155 80 L150 70 L130 85 L115 75 
+                 C110 60, 105 50, 100 40 Z 
+                 M50 70 L30 50 L35 45 L55 65 Z 
+                 M150 70 L170 50 L165 45 L145 65 Z"/>
+    </svg>
+
+    <div id="ui-layer" aria-live="polite">
+        <h1>ORION AI</h1>
+        <a href="https://orion.maroke.ca" id="enter-btn" class="enter-btn">Initialize</a>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "gsap": "https://unpkg.com/gsap@3.12.5/index.js"
+            }
+        }
+    </script>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

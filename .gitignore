@@ -1,0 +1,47 @@
+# --- Secrets & Environment Variables ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# --- Databases, Dumps & Backups ---
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+*.dump
+*.dmp
+*.bak
+*.tar.gz
+*.zip
+backups/
+
+# --- Python & Django (karaokekult, job-search-agents) ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+staticfiles/
+media/
+.pytest_cache/
+
+# --- Node & Static Build Artifacts ---
+node_modules/
+dist/
+build/
+.cache/
+
+# --- Logs & Temporary Files ---
+*.log
+*.tmp
+*.swp
+
+# --- OS & IDE Files (Windows / VS Code) ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
